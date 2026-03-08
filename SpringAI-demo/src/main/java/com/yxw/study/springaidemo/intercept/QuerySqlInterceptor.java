@@ -1,5 +1,6 @@
 package com.yxw.study.springaidemo.intercept;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.executor.statement.StatementHandler;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -26,9 +27,9 @@ import java.util.Properties;
                 args = {Connection.class, Integer.class}
         )
 })
+@Slf4j
 public class QuerySqlInterceptor implements Interceptor {
 
-    private static final Logger log = LoggerFactory.getLogger(QuerySqlInterceptor.class);
 
     /**
      * 核心拦截逻辑：拦截 SQL 预编译，提取查询 SQL 和参数
